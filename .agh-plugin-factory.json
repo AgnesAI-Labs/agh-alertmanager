@@ -1,8 +1,10 @@
 {
   "managedBy": "agh-plugin-factory",
-  "phase": "initializing",
   "packageName": "@runzhliu/agh-alertmanager",
+  "version": "0.1.0",
   "canonicalId": "npm:@runzhliu/dsh-alertmanager@0.1.0",
+  "originRepo": "runzhliu/deepseek-harness-docker",
   "sourceDigest": "sha256:9aeecc42e9a8f7e81b9966d31dc67bc544bceb37f5203d6486088f12f3d2ca58",
-  "candidateDigest": "sha256:4b029abc6af2b3dbf2c0d869882375c78250206eadf41d5db7961c3fa84c479d"
+  "candidateDigest": "sha256:4b029abc6af2b3dbf2c0d869882375c78250206eadf41d5db7961c3fa84c479d",
+  "updatedAt": "2026-12-23T05:43:52.705Z"
 }

@@ -1,0 +1,20 @@
+# Reference Alertmanager receiver snippet for this plugin's batch format.
+# This plugin does not listen on a port: deliver the JSON body to the
+# alertmanager_ingest tool through your own authenticated relay.
+route:
+  receiver: agnes-incidents
+  group_by: [cluster, service, alertname]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+receivers:
+  - name: agnes-incidents
+    webhook_configs:
+      - url: http://REPLACE_WITH_PRIVATE_RELAY/webhooks/alertmanager
+        send_resolved: true
+        max_alerts: 0
+        timeout: 10s
+        http_config:
+          authorization:
+            type: Bearer
+            credentials_file: /etc/alertmanager/secrets/incidents-webhook-token

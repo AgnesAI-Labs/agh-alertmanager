@@ -1,0 +1,73 @@
+{
+  "name": "@runzhliu/agh-alertmanager",
+  "version": "0.1.0",
+  "description": "Alertmanager incident intake, durable plans and controlled group dispatch for Agnes Harness.",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "policy.example.json",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "agh": ">=0.1.0 <0.2.0"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "configSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stateDir": {
+              "type": "string",
+              "description": "Absolute directory for the incident SQLite database.",
+              "x-locales": {
+                "zh-CN": {
+                  "description": "事故 SQLite 数据库的绝对目录。"
+                }
+              }
+            },
+            "policyFile": {
+              "type": "string",
+              "description": "Absolute path to the incident policy JSON.",
+              "x-locales": {
+                "zh-CN": {
+                  "description": "事故策略 JSON 的绝对路径。"
+                }
+              }
+            }
+          }
+        },
+        "metadata": {
+          "displayName": "Alertmanager incidents",
+          "summary": "Records Alertmanager webhook batches as durable incident plans and sends approved group messages through a verified bridge.",
+          "description": "Validates Alertmanager v4 webhook batches, keeps incident and delivery state in SQLite, and sends one queued group message per explicit, approved call. Observe mode only plans.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "Alertmanager 事故协同",
+              "summary": "把 Alertmanager Webhook 批次固化为事故计划，并通过已验证的桥接发送经批准的分组消息。",
+              "description": "校验 Alertmanager v4 Webhook 批次，用 SQLite 保存事故与投递状态；每次只发送一条经明确批准的分组消息。observe 模式只生成计划。"
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills"
+    ]
+  }
+}
